@@ -1,0 +1,66 @@
+# ===== 依赖与虚拟环境（体积大头，绝不入库）=====
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# ===== 嵌套版本库元数据 =====
+.git/
+**/.git/
+
+# ===== 前端构建产物 =====
+node_modules/
+.next/
+dist/
+build/
+.cache/
+*.tsbuildinfo
+
+# ===== macOS / Windows 垃圾 =====
+__MACOSX/
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# ===== 编辑器 =====
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ===== 运行产物 / 敏感 =====
+*.log
+*.tmp
+*.egg-info/
+.coverage
+htmlcov/
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.db
+
+# ===== 大体积二进制包（不入库，避免仓库膨胀）=====
+*.whl
+*.tar.gz
+*.tgz
+*.zip
+*.rar
+*.7z
+*.exe
+*.dmg
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.mp4
+*.mov
