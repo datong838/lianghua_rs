@@ -1,0 +1,1076 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>短线交易自学与上线通行证_完整规范</title><style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm 18mm;
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: "PingFang SC", serif;
+    font-size: 9pt;
+    color: #888;
+  }
+}
+@page :first {
+  @bottom-center { content: ""; }
+}
+html { font-size: 10.5pt; }
+body {
+  font-family: "PingFang SC", "Songti SC", "Heiti SC", serif;
+  line-height: 1.85;
+  color: #1a1a1a;
+  text-align: justify;
+}
+h1 {
+  font-size: 19pt;
+  font-weight: 600;
+  margin: 0 0 1em 0;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid #333;
+  page-break-before: always;
+  page-break-after: avoid;
+}
+body > h1:first-child { page-break-before: avoid; }
+h2 {
+  font-size: 14pt;
+  font-weight: 600;
+  margin: 1.6em 0 0.6em 0;
+  padding-left: 0.6em;
+  border-left: 4px solid #333;
+  page-break-after: avoid;
+}
+h3 {
+  font-size: 12pt;
+  font-weight: 600;
+  margin: 1.3em 0 0.5em 0;
+  page-break-after: avoid;
+}
+p { margin: 0.6em 0; orphans: 3; widows: 3; }
+ul, ol { margin: 0.6em 0 0.6em 1.4em; padding-left: 0.6em; }
+li { margin: 0.3em 0; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 1px solid #b8b8b8;
+  padding: 5px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f0f0f0; font-weight: 600; }
+tr { page-break-inside: avoid; }
+code {
+  font-family: "PingFang SC", monospace;
+  background: #f4f4f4;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 9.5pt;
+}
+pre {
+  background: #f4f4f4;
+  padding: 0.8em 1em;
+  border-radius: 4px;
+  overflow-x: auto;
+  line-height: 1.6;
+  page-break-inside: avoid;
+}
+blockquote {
+  border-left: 4px solid #999;
+  margin: 1em 0;
+  padding: 0.2em 0 0.2em 1em;
+  color: #444;
+  background: #fafafa;
+  page-break-inside: avoid;
+}
+blockquote p { margin: 0.4em 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+strong { font-weight: 600; }
+</style></head><body><h1>第一篇　为什么是「先跑三个月短线」</h1>
+<blockquote>
+<p>这一篇回答一个必须先回答的问题：<strong>为什么第一步是按短线逻辑跑三个月，而不是别的路径。</strong><br />
+如果这个问题答不好，后面三个月就是盲跑。</p>
+</blockquote>
+<hr />
+<h2>1.1 先说结论</h2>
+<p>按短线逻辑跑三个月，<strong>目的不是证明短线能赚钱</strong>。</p>
+<p>真正的目的是两个：</p>
+<ol>
+<li><strong>用最高的频率获取样本</strong>——三个月约 60 个交易日，短线能产出 30~60 笔交易样本；同样时间里，中长线（持仓 3~6 个月）只能产出 2~5 笔，样本量少到无法做任何统计判断。</li>
+<li><strong>亲手摸清短线的全部细节</strong>——数据源延迟、涨停买不进、停牌、除权除息、信号价与实际成交价的偏差、以及最重要的：<strong>人在连续亏损时的真实反应</strong>。</li>
+</ol>
+<blockquote>
+<p>这些东西不亲自跑一遍，是永远读不出来的。它们是"隐性知识"，只存在于亲手操作的过程里。</p>
+</blockquote>
+<p>所以这三个月的产出<strong>不是钱</strong>，是三样东西：</p>
+<table>
+<thead>
+<tr>
+<th>产出</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>一批干净的交易样本</strong></td>
+<td>每笔都有入场原因、出场原因、盈亏、持仓天数、执行的策略代号</td>
+</tr>
+<tr>
+<td><strong>一张暴露出来的问题清单</strong></td>
+<td>系统哪里在骗你、数据哪里失真、你在哪里会手痒</td>
+</tr>
+<tr>
+<td><strong>一个可信的统计结论</strong></td>
+<td>在扣除全部成本后，这套东西的期望收益到底是正还是负</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1.2 为什么必须是短线：一个算术问题</h2>
+<p>假设我们有三个月（约 60 个交易日）：</p>
+<table>
+<thead>
+<tr>
+<th>风格</th>
+<th>单笔持仓</th>
+<th>理论笔数上限</th>
+<th>是否够做统计判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>超短（当日/隔日）</td>
+<td>1~2 天</td>
+<td>30~60 笔</td>
+<td>够，但摩擦成本极高</td>
+</tr>
+<tr>
+<td><strong>短线（波段）</strong></td>
+<td><strong>5~20 天</strong></td>
+<td><strong>20~40 笔</strong></td>
+<td><strong>勉强够做初步判断</strong></td>
+</tr>
+<tr>
+<td>中线</td>
+<td>1~3 个月</td>
+<td>2~5 笔</td>
+<td><strong>完全不够</strong></td>
+</tr>
+<tr>
+<td>长线</td>
+<td>6 个月以上</td>
+<td>0~1 笔</td>
+<td>无法验证任何东西</td>
+</tr>
+</tbody>
+</table>
+<p><strong>统计学上的残酷事实</strong>：要在 95% 置信度下区分"50% 胜率"和"55% 胜率"，大约需要 <strong>380 笔以上</strong>样本。</p>
+<p>三个月的短线永远到不了这个数。这意味着：</p>
+<blockquote>
+<p><strong>三个月的结论只能是"粗筛"，不能是"定论"。</strong><br />
+它能有力地回答"这套东西是不是明显不行"，但不足以回答"它是不是真的行"。</p>
+</blockquote>
+<p>承认这一点很重要——它决定了三个月后该做什么：<strong>若期望明显为负 → 砍掉或大改；若期望为正但样本不足 → 延长验证，而不是急着加钱。</strong></p>
+<hr />
+<h2>1.3 短线的三个真实优势</h2>
+<h3>优势一：反馈周期短，错误暴露得快</h3>
+<p>中长线里一个错误想法可能半年后才证伪；短线上两周就能看出问题。<br />
+<strong>迭代速度本身就是竞争力。</strong></p>
+<h3>优势二：资金效率——在这三个月的语境下几乎零成本</h3>
+<p>这次是<strong>模拟盘</strong>，不占用真实资金。因此三个月的真实成本只有：</p>
+<ul>
+<li>你的时间与注意力；</li>
+<li>少量 API / 数据费用。</li>
+</ul>
+<p>资金的机会成本为零。<strong>这是用最小代价买一个答案的结构。</strong></p>
+<h3>优势三：逼出系统的全部细节</h3>
+<p>短线对系统的压力测试最狠：</p>
+<table>
+<thead>
+<tr>
+<th>压力点</th>
+<th>短线会不会暴露</th>
+<th>中长线是否暴露</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行情延迟</td>
+<td>立刻暴露</td>
+<td>基本不痛</td>
+</tr>
+<tr>
+<td>涨停买不进</td>
+<td>频繁遇到</td>
+<td>偶尔</td>
+</tr>
+<tr>
+<td>停牌</td>
+<td>会遇到</td>
+<td>会遇到</td>
+</tr>
+<tr>
+<td>除权除息失真</td>
+<td>会扭曲收益</td>
+<td>会扭曲收益</td>
+</tr>
+<tr>
+<td>滑点</td>
+<td>占比高</td>
+<td>占比低</td>
+</tr>
+<tr>
+<td>连续亏损时的情绪</td>
+<td><strong>暴露剧烈</strong></td>
+<td>相对缓和</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1.4 短线的三个真实劣势（必须承认，不许自我说服）</h2>
+<h3>劣势一：摩擦成本占比极高</h3>
+<p>A 股一轮完整买卖（买+卖）的全部成本：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>费率</th>
+<th>双边后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>佣金</td>
+<td>万 2.5（双边，单笔最低 5 元）</td>
+<td>0.05%</td>
+</tr>
+<tr>
+<td>印花税</td>
+<td>万 5（仅卖出）</td>
+<td>0.05%</td>
+</tr>
+<tr>
+<td>过户费</td>
+<td>十万分之一（双边）</td>
+<td>0.002%</td>
+</tr>
+<tr>
+<td>滑点 / 冲击成本</td>
+<td>按 5bps 双边估算</td>
+<td>0.10%</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td></td>
+<td><strong>约 0.20%</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>换算成直觉</strong>：短线一笔目标赚 2%，摩擦吃掉 0.2%，相当于<strong>利润的 10% 上交</strong>。<br />
+如果单笔目标是赚 1%，那就是 <strong>20% 的利润被吃掉</strong>。<br />
+这就是为什么短线对"盈亏比"的要求远高于中长线——<strong>它每一笔都在交一笔不小的过路费。</strong></p>
+</blockquote>
+<p>推论：<strong>短线策略必须具备明显更高的毛收益，才扛得住同样的摩擦。</strong>期望收益在扣成本之前为正，不代表扣完之后还是正的——这是新手最容易忽略的一条。</p>
+<h3>劣势二：对执行精度的依赖远高于中长线</h3>
+<p>中长线差一两天、差一两个点，影响有限；<br />
+短线差一天、差一个点，直接改变这笔交易的盈亏性质。<br />
+<strong>执行漂移在短线上的惩罚是即时的、放大的。</strong></p>
+<h3>劣势三：A 股 T+1 的结构性约束</h3>
+<p>当日买入不能当日卖出。这意味着：</p>
+<ul>
+<li>日内发现判断错误，<strong>无法立刻止损</strong>，必须等到次日；</li>
+<li>隔夜风险无法回避；</li>
+<li>早盘追高被套，当天只能眼睁睁看着。</li>
+</ul>
+<blockquote>
+<p>这是制度，不是技术短板，无法通过优化解决——只能在设计上承认它：<br />
+<strong>入场时间的选择要比想象中更重要，且必须为隔夜留出安全边际。</strong></p>
+</blockquote>
+<hr />
+<h2>1.5 由此得出：这三个月要摸清的「细节清单」</h2>
+<p>把"摸清楚短线的特点与细节"落成可勾选的条目。三个月结束时，每一条都要有答案：</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>要摸清的细节</th>
+<th>为什么重要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>信号给出的价格 vs 实际可成交价格，差多少</td>
+<td>决定模拟收益的<strong>可信度折价</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>有多少笔信号因为涨停 / 停牌而根本买不到</td>
+<td>决定"信号可用率"，而不是"信号胜率"</td>
+</tr>
+<tr>
+<td>3</td>
+<td>实际的持仓天数分布是多少</td>
+<td>验证是否真的在执行"短线"，还是被动变中线</td>
+</tr>
+<tr>
+<td>4</td>
+<td>出场原因的分布：止损 / 止盈 / 移动止损 / 时间止损各占多少</td>
+<td>判断系统是在按设计工作，还是某一类出场吃掉了全部收益</td>
+</tr>
+<tr>
+<td>5</td>
+<td>连亏最多到几笔、持续多久</td>
+<td>预先知道自己要承受什么，避免中途改系统</td>
+</tr>
+<tr>
+<td>6</td>
+<td>除权除息是否扭曲了收益计算</td>
+<td>数据真实性的硬伤</td>
+</tr>
+<tr>
+<td>7</td>
+<td>三个市场（A/港/美）各自的摩擦实际是多少</td>
+<td>现有成本模型只覆盖 A 股</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>自己在连亏时的真实反应</strong></td>
+<td>这一条只能通过亲身经历获得，是最宝贵的产出</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>第 8 条是这份清单里唯一无法从数据库里查出来的，也恰恰是最值钱的。</p>
+</blockquote>
+<hr />
+<h2>1.6 三个月后的判定规则（现在就定死，不许到时候改）</h2>
+<p><strong>这是本篇最重要的一节。</strong>判定标准必须在开始前定好，否则三个月后一定会用"再等等、再调调"给自己找台阶。</p>
+<table>
+<thead>
+<tr>
+<th>情形</th>
+<th>条件</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>明确证伪</strong></td>
+<td>扣除全部成本后期望收益为负，且样本 ≥ 30 笔</td>
+<td>停。不再投入，回头重做信号层</td>
+</tr>
+<tr>
+<td><strong>样本不足</strong></td>
+<td>样本 &lt; 20 笔</td>
+<td>不结论，延长 1~2 个月，不放大资金</td>
+</tr>
+<tr>
+<td><strong>弱阳性</strong></td>
+<td>期望为正但未覆盖摩擦的 2 倍安全边际</td>
+<td>延长观察，不许加钱</td>
+</tr>
+<tr>
+<td><strong>可继续</strong></td>
+<td>扣除成本后期望为正、最大回撤可接受、执行一致性良好</td>
+<td>才谈得上进入下一阶段</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>不许做的事</strong>：因为"最近连错几次"就改参数；因为"这波赚了"就认为验证通过。<br />
+唯一被承认的判断依据是：<strong>足够样本下的期望收益，以及执行的一致性。</strong></p>
+</blockquote>
+<hr />
+<h1>第二篇　短线交易全维度自学大纲</h1>
+<blockquote>
+<p>十二个维度。每个维度回答三件事：<strong>要知道什么 / 最容易犯的错 / 怎样算掌握。</strong><br />
+这不是入门科普，是把过去几轮讨论沉淀下来的判断标准固化成"应当知道的东西"。</p>
+</blockquote>
+<hr />
+<h2>D1　交易世界的物理规则（A 股微观结构）</h2>
+<p><strong>核心要义</strong>：先承认市场有哪些硬性约束，再谈策略。所有绕过这些约束的策略都是纸上谈兵。</p>
+<p>必须知道的：</p>
+<ul>
+<li><strong>T+1</strong>：当日买入不能当日卖出。日内判断错误无法立刻纠正，隔夜风险不可回避。</li>
+<li><strong>涨跌停</strong>：主板 ±10%，创业板 / 科创板 ±20%，ST ±5%。<strong>涨停时买不进、跌停时卖不掉</strong>——这是物理事实，不是概率问题。</li>
+<li><strong>集合竞价</strong>：9:15–9:25 开盘集合竞价（其中 9:15–9:20 可撤单，9:20–9:25 不可撤）；14:57–15:00 收盘集合竞价。</li>
+<li><strong>停牌</strong>：突发停牌期间完全无法交易，持仓被冻结。</li>
+<li><strong>除权除息</strong>：股价会因分红送转而下调。<strong>若用不复权价格计算收益，会凭空产生假亏损</strong>——这是收益统计里最隐蔽的失真来源。</li>
+<li><strong>ST / 退市</strong>：被实施风险警示后涨跌停幅度收窄，退市风险会导致流动性瞬间消失。</li>
+</ul>
+<p><strong>最容易犯的错</strong>：用"信号当时的价格"当作可以成交的价格。真实世界里，涨停的股票你根本买不到，而信号恰恰最容易在涨停时发出。</p>
+<p><strong>掌握标准</strong>：能在不看资料的情况下，说出任意一个交易品种当日能否买入、能否卖出、次日在什么情况下无法卖出。</p>
+<hr />
+<h2>D2　盈亏的数学结构</h2>
+<p><strong>核心要义</strong>：这门生意的全部数学只有一条公式，其余都是它的推论。</p>
+<pre><code>期望收益  E = p × W − (1−p) × L − 摩擦成本
+</code></pre>
+<p>其中 p 为胜率，W 为平均盈利，L 为平均亏损。以及两个必须背下来的派生指标：</p>
+<pre><code>盈亏比    R = 潜在盈利 / 潜在亏损
+保本胜率  BE = 1 / (1 + R)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>R</th>
+<th>保本胜率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:1</td>
+<td>50.0%</td>
+</tr>
+<tr>
+<td>1.5:1</td>
+<td>40.0%</td>
+</tr>
+<tr>
+<td>2:1</td>
+<td>33.3%</td>
+</tr>
+<tr>
+<td>3:1</td>
+<td>25.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最重要的推论</strong>：可以从 p 很低的时候持续盈利，只要 R 足够大。这不是妥协，而是这门生意的真实结构——<strong>因为有 T+1、涨跌停、停牌这些不可控因素，预测准确率天生有上限；唯一不受限的变量是盈亏比。</strong></p>
+<p><strong>最容易犯的错</strong>：把胜率当成目标。一旦目标是"提高准确率"，就会不自觉地过早止盈（为了落袋为安）和死扛亏损（为了不认错）——这两件事同时破坏盈亏比。</p>
+<p><strong>掌握标准</strong>：给出任意一组 (p, W, L)，能立刻算出期望；给出任意 R，能立刻说出保本胜率。</p>
+<hr />
+<h2>D3　仓位与资金管理</h2>
+<p><strong>核心要义</strong>：仓位决定你能不能活到期望收益兑现的那一天。</p>
+<ul>
+<li><strong>固定风险法</strong>：先定义单笔愿意亏多少（占总资金的百分比），再倒推该买多少。<br />
+<code>仓位金额 = 单笔风险预算 ÷ 止损幅度</code><br />
+  例：总资金 100 万，单笔风险预算 1%（1 万），止损幅度 8% → 仓位 = 1 万 ÷ 8% = 12.5 万。</li>
+<li><strong>1% 法则</strong>：单笔亏损不超过总资金的 1%，是个人交易者最稳妥的起点。它的意义不在数学最优，而在<strong>让亏损小到情绪无感</strong>——仓位一大，人就会干预，所有纪律立刻失效。</li>
+<li><strong>不许变动仓位</strong>：不因连赢而放大，不因连亏而缩小，更不许为了"把亏的赚回来"而加倍。<strong>变动仓位等于把随机性引入资金曲线。</strong></li>
+</ul>
+<p><strong>最容易被忽略的一条</strong>：要盯住的是"风险敞口"，不是"名义金额"。同样 12.5 万仓位，止损 8% 是 1% 风险；若因为跳空导致止损在 −20% 才生效，实际亏损就是 2.5%——<strong>名义仓位相同，风险完全不同。</strong></p>
+<p><strong>掌握标准</strong>：给定总资金、止损幅度、单笔风险预算，能倒推出仓位；并能解释为什么"同样金额在不同股票上风险不同"。</p>
+<hr />
+<h2>D4　交易成本全貌</h2>
+<p><strong>核心要义</strong>：成本是唯一确定的负收益，它每天都会发生，从不缺席。</p>
+<p>A 股一轮买卖约 <strong>0.20%</strong>（明细见 1.4 节）。由此推出三条：</p>
+<ol>
+<li><strong>短线必须要求更高的毛收益</strong>：目标 2% 的短线，等于把 10% 的利润交给摩擦。</li>
+<li><strong>交易频率存在上限</strong>：期望收益必须大于「频率 × 单次摩擦」，超过某个频率之后，越勤快越亏。</li>
+<li><strong>小单的成本更贵</strong>：佣金有单笔 5 元下限，资金越小，费率占比越高。</li>
+</ol>
+<p><strong>最容易犯的错</strong>：只看胜率和毛收益，不算摩擦。<strong>一个扣成本前期望为正的策略，扣完后完全可能是负的</strong>——这是"回测很好、实盘不行"最主要的原因之一。</p>
+<p><strong>掌握标准</strong>：能对一个给定策略算出盈亏平衡所需的最低毛收益。</p>
+<hr />
+<h2>D5　入场的逻辑</h2>
+<p><strong>核心要义</strong>：入场是整个链条里<strong>最不重要</strong>的一环。这不是轻视它，而是事实。</p>
+<p>理由：入场的边际改进空间很小——因为你无法预测。而出场（D6）和仓位（D3）决定了这笔交易的风险与收益结构，它们的改进空间是数量级的。</p>
+<p>仍然要知道的入场要素：</p>
+<ul>
+<li><strong>催化剂</strong>：有没有事件驱动（业绩、政策、行业消息、资金异动）。没有催化剂的横盘突破，可靠性明显更低。</li>
+<li><strong>量价配合</strong>：放量突破 vs 缩量上涨，性质完全不同。</li>
+<li><strong>位置</strong>：处于盘整区间上沿、前期压力位、还是已经连续上涨多日。位置决定潜在空间与潜在回撤的比例，也就是<strong>先验的盈亏比</strong>。</li>
+</ul>
+<p><strong>最容易犯的错</strong>：把 80% 的精力花在优化入场点上，却用固定止盈把盈利端锁死（见 D6）。</p>
+<p><strong>掌握标准</strong>：能说出"为什么入场优化的价值低于出场优化"，并且能对一个信号说明它的<strong>先验盈亏比</strong>是多少。</p>
+<hr />
+<h2>D6　出场才是全部</h2>
+<p><strong>核心要义</strong>：<strong>入场决定要不要参与，出场决定赚不赚钱。</strong></p>
+<p>四类出场：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>作用</th>
+<th>关键点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>硬止损</strong></td>
+<td>截断亏损，让每笔亏损有界</td>
+<td>必须在入场时就定好，<strong>不允许事后下移</strong></td>
+</tr>
+<tr>
+<td><strong>移动止损</strong></td>
+<td>保护浮盈，同时给盈利留出奔跑空间</td>
+<td>只有在浮盈出现后才启用</td>
+</tr>
+<tr>
+<td><strong>时间止损</strong></td>
+<td>释放资金，避免"不亏不赚地耗着"</td>
+<td>短线若长期不启动，机会成本很高</td>
+</tr>
+<tr>
+<td><strong>固定止盈</strong></td>
+<td><strong>最危险的一类</strong></td>
+<td><strong>它给盈利设了上限</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>关于固定止盈的核心警告</strong>：</p>
+<blockquote>
+<p>固定止盈会把盈亏比的上限<strong>永久锁死</strong>。<br />
+若止损 8%、止盈 15%，则 R 的最大值就是 15/8 = 1.875，<br />
+<strong>无论信号多好、优化多久，都不可能得到极高盈亏比。</strong><br />
+这与"让盈利奔跑"在结构上是冲突的：<strong>止盈位的存在，天然反对不对称。</strong></p>
+</blockquote>
+<p>配套的另一半问题是止损的自适应性：</p>
+<blockquote>
+<p>固定百分比止损（对所有股票一律 8%）忽略了一个事实——<br />
+<strong>不同波动特征的标的，同样的 8% 代表完全不同的确定性。</strong><br />
+高波动标的会被反复扫损；低波动标的则可能好几天都到不了。<br />
+更合理的做法是按波动幅度（如 ATR 类指标）定义止损距离。</p>
+</blockquote>
+<p><strong>最容易犯的错</strong>：三件事，按危害排序——① 亏损时把止损往下挪（"再等等"）；② 盈利时急着落袋（违背了不对称原则）；③ 用固定止盈把 R 锁死。</p>
+<p><strong>掌握标准</strong>：能解释"为什么保留固定止盈就等于放弃了高盈亏比"，以及"为什么出场规则必须在入场前就写好且不可更改"。</p>
+<hr />
+<h2>D7　流动性与可执行性</h2>
+<p><strong>核心要义</strong>：<strong>不能成交的信号等于没有信号。</strong></p>
+<ul>
+<li>关注日均成交额与换手率。成交额小的标的，冲击成本高、滑点大。</li>
+<li><strong>涨停 / 一字板</strong>：信号发出时买不进；<strong>跌停</strong>时卖不掉。</li>
+<li>模拟系统通常假设按市价全额成交，这会<strong>系统性高估收益</strong>。</li>
+<li>因此必须单独统计一个指标：<strong>信号可用率</strong>（可成交信号数 ÷ 全部信号数），它比胜率更能反映系统的真实价值。</li>
+</ul>
+<p><strong>最容易犯的错</strong>：只看胜率，不看可用率。一个 60% 胜率但只有一半能买到的系统，实际表现远低于预期。</p>
+<p><strong>掌握标准</strong>：能说出信号产生到实际成交之间，存在哪几类"买不到"。</p>
+<hr />
+<h2>D8　统计验证</h2>
+<p><strong>核心要义</strong>：没有统计意识的验证，等于用巧合给自己编故事。</p>
+<p>必须知道的：</p>
+<ul>
+<li><strong>样本量决定结论强度</strong>。三个月 30~60 笔，只能做粗筛（详见 1.2 节）。</li>
+<li><strong>为什么用 R 倍数而不是胜率</strong>：胜率是二元变量，30~60 笔下置信区间宽到没法用；R 倍数是连续变量，同样样本下估计精度高得多。<strong>这既是理念选择，也是统计精度的选择。</strong></li>
+<li><strong>过拟合</strong>：在同一个数据集上反复调参，一定能让历史表现变好，但样本外一定失效。样本越少，过拟合越严重。</li>
+<li><strong>样本内 / 样本外</strong>：任何参数调整都要在没参与调参的数据上验证。</li>
+<li><strong>随机对照</strong>：把系统与"随机买入 + 同样持仓天数"对比，才知道超出的部分是不是真本事。</li>
+</ul>
+<p><strong>必须提前接受的一条</strong>：</p>
+<blockquote>
+<p>以 40% 胜率做 60 笔，出现至少一次"5 连亏"的概率约为 <strong>99%</strong>。<br />
+<strong>连亏不是异常，是必然。</strong>所以"连亏时不要改系统"必须现在就约定，而不是到时候再说。</p>
+</blockquote>
+<p><strong>掌握标准</strong>：能算出给定胜率下的连续亏损概率，能说出为什么"最近连赢三笔"不构成任何证据。</p>
+<hr />
+<h2>D9　行为陷阱</h2>
+<p><strong>核心要义</strong>：系统的最大风险源不是市场，是操作者自己。</p>
+<table>
+<thead>
+<tr>
+<th>陷阱</th>
+<th>表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>处置效应</td>
+<td>急着卖掉盈利的单子，死抱着亏损的单子</td>
+</tr>
+<tr>
+<td>损失厌恶</td>
+<td>亏损带来的痛苦约是同等盈利快乐的两倍，导致不敢止损</td>
+</tr>
+<tr>
+<td>近因偏差</td>
+<td>最近三笔的结果，权重远大于过去五十笔</td>
+</tr>
+<tr>
+<td>过度自信</td>
+<td>连赢后放大仓位</td>
+</tr>
+<tr>
+<td>事后归因</td>
+<td>赚了归功于判断，亏了归咎于运气</td>
+</tr>
+</tbody>
+</table>
+<p><strong>唯一有效的解药</strong>：<strong>把决策机械化</strong>。规则写成代码，由机器执行，人不做临场判断——这也是为什么这次要跑自动化的模拟盘，而不是手动记录。</p>
+<p><strong>掌握标准</strong>：能说出自己在什么情况下最容易破戒，并且事先写下对应的约束条款。</p>
+<hr />
+<h2>D10　三级风控体系</h2>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>控制对象</th>
+<th>典型规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>单笔</strong></td>
+<td>单笔交易</td>
+<td>单笔风险 ≤ 总资金 1%</td>
+</tr>
+<tr>
+<td><strong>单日 / 短期</strong></td>
+<td>连续亏损、单日累计亏损</td>
+<td>触发后暂停新开仓，强制冷静</td>
+</tr>
+<tr>
+<td><strong>总资金</strong></td>
+<td>资金曲线</td>
+<td>回撤达到阈值 → 降低仓位或整体停机</td>
+</tr>
+</tbody>
+</table>
+<p>核心原则：<strong>风控触发必须是自动的、非协商的。</strong>一旦允许"这次破例"，风控就不存在了。</p>
+<p><strong>掌握标准</strong>：能给出三层的具体阈值，并说明触发后的动作。</p>
+<hr />
+<h2>D11　复盘方法论</h2>
+<p><strong>核心要义</strong>：大部分复盘是白复盘——因为它只回答了"赚了还是亏了"，而这两件事都不受你控制。</p>
+<p>有效复盘只看<strong>过程是否按规则执行</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>复盘项</th>
+<th>判断什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是否按信号入场</td>
+<td>有没有临时起意的交易</td>
+</tr>
+<tr>
+<td>出场是否按预定规则</td>
+<td>有没有移动止损 / 提前落袋</td>
+</tr>
+<tr>
+<td>计划外亏损</td>
+<td>有没有突破止损的亏损（这是严重事件）</td>
+</tr>
+<tr>
+<td>盈利端截断率</td>
+<td>有多少笔到达止盈后还在继续上涨</td>
+</tr>
+<tr>
+<td>R 倍数分布</td>
+<td>有没有真正的大赢家</td>
+</tr>
+<tr>
+<td>信号可用率</td>
+<td>有多少信号压根买不到</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最容易犯的错</strong>：复盘时盯着单笔结果找原因。单笔结果主要来自随机性，从里面找规律，找到的一定是噪音。</p>
+<p><strong>掌握标准</strong>：能不看盈亏金额，仅凭执行记录判断一笔交易做得好不好。</p>
+<hr />
+<h2>D12　为什么纪律必须机械化</h2>
+<p>把 D9、D10、D11 合起来，得到最后也是最重要的一条：</p>
+<blockquote>
+<p><strong>人不可靠，机器可靠。</strong><br />
+规则由人执行时，一定会在最关键的时刻（连亏、大涨大跌、连续盈利）失效；<br />
+而恰恰是这些时刻最重要。</p>
+</blockquote>
+<p>所以：</p>
+<ul>
+<li>规则必须<strong>可执行</strong>（写成代码，而不是写在心里）；</li>
+<li>执行必须<strong>可审计</strong>（每笔交易留下记录，事后能还原当时的所有依据）；</li>
+<li>例外必须<strong>不可操作</strong>（系统不允许临时干预，或者干预要留下无法否认的记录）。</li>
+</ul>
+<p><strong>掌握标准</strong>：能说出这套系统里哪些环节依赖人工、哪些已经自动化，以及还差什么。</p>
+<h1>第三篇　必补能力清单</h1>
+<blockquote>
+<p>用户原话：「补齐必要的必要必要的能力，做成最主要的必要。」<br />
+这一篇把"必须补"分成三档。<strong>P0 不补全，不许上线。</strong></p>
+</blockquote>
+<hr />
+<h2>3.1 分级原则</h2>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>定义</th>
+<th>判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P0</strong></td>
+<td>上线前必须具备</td>
+<td>缺了它，三个月的样本就<strong>不可信</strong>，或者亏损失控</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>运行初期尽快补</td>
+<td>缺了它，结论仍可参考，但会系统性偏差</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>可以后补</td>
+<td>属于锦上添花或进阶能力</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3.2 P0　上线前必须具备（缺一不可）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>能力</th>
+<th>为什么是 P0</th>
+<th>缺失后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>期望收益口径</strong>：所有评价基于「扣除全部成本后的期望」</td>
+<td>这是唯一正确的评价指标</td>
+<td>用胜率评价 → 过早止盈、死扛亏损</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>单笔风险敞口定义 + 1% 法则</strong></td>
+<td>仓位决定能否活到期望兑现</td>
+<td>单笔巨亏直接把人踢出局</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>出场规则不可更改</strong>（禁止下移止损）</td>
+<td>这是"亏损有界"的唯一保障</td>
+<td>一次破例就让所有风控失效</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>信号可用率统计</strong>（信号数 → 实际可成交数）</td>
+<td>买不到的信号等于不存在</td>
+<td>严重高估系统能力</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>成交可执行性校验</strong>：涨停 / 停牌 / 流动性</td>
+<td>同上，且是可执行性的底线</td>
+<td>模拟收益虚高</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>除权除息处理 / 复权校验</strong></td>
+<td>不复权会凭空制造假亏损</td>
+<td>收益统计整体失真</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>三级风控阈值</strong>（单笔 / 短期 / 总资金）</td>
+<td>连亏是必然事件</td>
+<td>无熔断，资金曲线可能失控</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>数据源健康监控</strong>：可达性、延迟、缺失</td>
+<td>数据是唯一输入</td>
+<td>静默产出垃圾信号</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>进程存活保障</strong>：守护 + 崩溃自愈 + 告警</td>
+<td>三个月长跑</td>
+<td>静默停机，样本出现空洞</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>复盘口径</strong>：R 倍数 + 分布，不用金额不用胜率</td>
+<td>见 D8 / D11</td>
+<td>复盘变成编故事</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>一句话</strong>：P0 的十条里有六条（1、3、4、5、6、10）都是为了保证"<strong>样本可信</strong>"。<br />
+因为如果样本不可信，三个月就白跑了——<strong>这比赚钱与否更优先。</strong></p>
+</blockquote>
+<hr />
+<h2>3.3 P1　运行初期尽快补</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>能力</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>按波动自适应止损</strong>（如 ATR 类指标）</td>
+<td>固定百分比止损让不同标的风险不可比；系统内部已有 ATR 能力但未接线</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>重新审视固定止盈</strong></td>
+<td>固定止盈会锁死 R 上限（见 D6）。这是<strong>出场逻辑的结构选择</strong>，不是调参</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>跨市场换算与本地成本模型</strong></td>
+<td>现有模型仅 A 股口径；港美股摩擦不同，且无汇率换算</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>样本外验证 / 随机对照基准</strong></td>
+<td>否则无法区分"真本事"与"运气"</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>分市场独立核算</strong></td>
+<td>跨市场金额不可直接相加，只能按市场看百分比</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3.4 P2　可以后补</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>能力</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>推送式行情 / Level-2</td>
+<td>当前 60 秒轮询对日线级别足够；分钟级以下才必需</td>
+</tr>
+<tr>
+<td>2</td>
+<td>组合层风控（行业暴露、相关性、集中度）</td>
+<td>样本足够大之后才有意义</td>
+</tr>
+<tr>
+<td>3</td>
+<td>因子 IC / IR 研究体系</td>
+<td>属于策略深化，不属于起步必需</td>
+</tr>
+<tr>
+<td>4</td>
+<td>向更小周期下沉</td>
+<td>第三条铁律推论的能力延伸，但要求摩擦与执行先达标</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3.5 P0 清单的自检方式</h2>
+<p>在上线前，逐条回答"这条我现在能不能做到"，并且<strong>每一条都要有可验证的证据</strong>：</p>
+<ul>
+<li>第 1、10 条 → 拿出一张复盘表的样例，看它的第一列是不是 R 倍数；</li>
+<li>第 3 条 → 指出系统里"改止损"这个功能是否对操作者开放；</li>
+<li>第 4、5 条 → 指出某次信号因涨停未成交时，系统如何记录；</li>
+<li>第 6 条 → 检查一处历史分红，看收益计算是否被扭曲；</li>
+<li>第 8、9 条 → 演示一次"杀死进程"，看它是否自动恢复。</li>
+</ul>
+<blockquote>
+<p><strong>答不上来的，就是还没准备好。</strong></p>
+</blockquote>
+<hr />
+<h1>第四篇　自学考试</h1>
+<blockquote>
+<p>总分 100 分。<strong>80 分及格</strong>，且第 16、17、18 三题为<strong>否决题</strong>（答错任意一题，无论总分多少均不合格）。<br />
+建议闭卷。考试时间不限。</p>
+</blockquote>
+<hr />
+<h2>一、计算题（每题 8 分，共 40 分）</h2>
+<p><strong>1.</strong> 某策略胜率 40%，平均盈利 3%，平均亏损 1%，忽略成本。求期望收益 E。</p>
+<blockquote>
+<p><strong>答</strong>：E = 0.4 × 3% − 0.6 × 1% = 1.2% − 0.6% = <strong>+0.6%</strong>（每笔）<br />
+<em>给分点：公式正确 4 分，结果正确 4 分。</em></p>
+</blockquote>
+<p><strong>2.</strong> 承上题，若每笔摩擦成本为 0.20%，期望收益是多少？这个变化说明了什么？</p>
+<blockquote>
+<p><strong>答</strong>：E = 0.6% − 0.20% = <strong>+0.40%</strong>。摩擦吃掉了毛期望的 <strong>1/3</strong>（0.2/0.6 = 33%）。<br />
+说明：<strong>扣成本前的正期望，不代表扣成本后仍然值得做</strong>；毛收益越薄的策略，被摩擦侵蚀的比例越高，这也是短线必须追求更高毛收益的原因。<br />
+<em>给分点：数值 4 分，能说出"比例侵蚀"的含义 4 分。</em></p>
+</blockquote>
+<p><strong>3.</strong> 止损 8%、止盈 15%，求盈亏比 R 与保本胜率 BE。</p>
+<blockquote>
+<p><strong>答</strong>：R = 15 / 8 = <strong>1.875</strong>；BE = 1 / (1 + 1.875) = <strong>34.8%</strong><br />
+即这套系统需要约 35% 以上的胜率才能不亏。<br />
+<em>给分点：R 4 分，BE 4 分。</em></p>
+</blockquote>
+<p><strong>4.</strong> 总资金 100 万，单笔风险预算 1%，止损幅度 8%。求应建仓位金额。</p>
+<blockquote>
+<p><strong>答</strong>：1 万 ÷ 8% = <strong>12.5 万元</strong><br />
+<em>给分点：公式（单笔风险 ÷ 止损幅度）4 分，结果 4 分。</em></p>
+</blockquote>
+<p><strong>5.</strong> 以 40% 胜率连续交易 60 笔，出现至少一次"5 连亏"的概率约为多少？（给出量级即可）</p>
+<blockquote>
+<p><strong>答</strong>：单次 5 连亏概率 ≈ 0.6⁵ ≈ 7.8%；60 笔中约有 56 个起始窗口，至少一个 Window 发生的概率 ≈ 1 − 0.922⁵⁶ ≈ <strong>99%</strong><br />
+结论：<strong>连亏不是异常，是必然。</strong><br />
+<em>给分点：算出约 99% 4 分，指出"必然事件"含义 4 分。</em></p>
+</blockquote>
+<hr />
+<h2>二、判断题（每题 4 分，共 20 分。判断 2 分 + 理由 2 分）</h2>
+<p><strong>6.</strong> 提高胜率是改善策略表现最有效的途径。</p>
+<blockquote>
+<p><strong>错</strong>。无法预测决定了胜率有上限；改善期望更有效的是<strong>出场与仓位</strong>（提高 R、让盈利奔跑）。而且追求胜率会导致过早止盈与死扛亏损。</p>
+</blockquote>
+<p><strong>7.</strong> 三个月的 30~60 笔样本，足以证明一个策略有效。</p>
+<blockquote>
+<p><strong>错</strong>。它只能做粗筛（明确判断是否"明显不行"），不足以定论。区分 50% 与 55% 胜率需约 380 笔样本。</p>
+</blockquote>
+<p><strong>8.</strong> 评价一笔交易做得好不好，应该看它有没有赚钱。</p>
+<blockquote>
+<p><strong>错</strong>。单笔结果主要来自随机性。应看<strong>是否按规则执行</strong>（是否按信号入场、是否按预定规则出场、有无计划外亏损）。</p>
+</blockquote>
+<p><strong>9.</strong> 固定止盈位能让收益更确定，是稳妥的做法。</p>
+<blockquote>
+<p><strong>错</strong>（或至少是"有代价"）。固定止盈把 R 的上限永久锁死（15%/8% = 1.875），<br />
+与"让盈利奔跑"冲突。<strong>它换来的是确定性，付出的是不对称性。</strong></p>
+</blockquote>
+<p><strong>10.</strong> 止损设在 -8% 意味着这笔交易的最大亏损就是 -8%。</p>
+<blockquote>
+<p><strong>错</strong>。这只是<strong>计划</strong>止损。跳空、停牌、跌停等情况会让实际亏损远超计划值。名义仓位相同时，不同股票的实际风险不同。</p>
+</blockquote>
+<hr />
+<h2>三、情景题（每题 10 分，共 40 分）</h2>
+<p><strong>11.</strong> 系统连续发出 6 笔信号，全部止损离场。此时最应该做什么？最不应该做什么？</p>
+<blockquote>
+<p><strong>应该</strong>：核对是否是按规则执行（若规则被正确执行，则这属于正常统计波动的一部分）；检查是否有数据源异常或模式切换。<br />
+<strong>最不应该</strong>：因为"最近连错"就立刻改参数、改策略，或者跳过信号选择性执行。<br />
+<em>给分点：指出"先检验执行而非归因策略"5 分；指出"不改参数/不跳信号"5 分。</em></p>
+</blockquote>
+<p><strong>12.</strong> 持仓浮亏已达 15%，而计划止损是 8%。这时怎么处理？</p>
+<blockquote>
+<p><strong>立刻离场</strong>，并把它记录为一笔<strong>计划外亏损</strong>（严重事件）。<br />
+然后复盘它为什么突破了止损：是跳空、停牌，还是人为拖延。<br />
+<em>给分点：立即离场 5 分；记录为"计划外亏损"并归因 5 分。</em></p>
+</blockquote>
+<p><strong>13.</strong> 系统发出买入信号，但当时该股正在涨停。怎么处理？如何计入统计？</p>
+<blockquote>
+<p><strong>不追</strong>（涨停买不进，即使挂着也不一定成交）。<br />
+计入统计时应记为<strong>"信号可用率"的分母</strong>，而不是计入胜率的分子或分母——因为它从未真正成为交易。<br />
+<em>给分点：不追高 4 分；正确归类为"不可用信号"而非交易样本 6 分。</em></p>
+</blockquote>
+<p><strong>14.</strong> 持仓到达 +15% 止盈位，但股价仍在强势上涨。留还是走？</p>
+<blockquote>
+<p>按 D6 的原则：<strong>这正是固定止盈暴露出的问题</strong>。<br />
+若规则是固定止盈，按规则走（纪律优先）；但要在复盘中把它记入<strong>"盈利端截断率"</strong>，用数据证明这个规则在损失收益。<br />
+若已改为移动止损，则继续持有，让盈利奔跑。<br />
+<em>给分点：承认纪律优先（不临时起意）5 分；指出要用"盈利端截断率"量化这个规则的代价 5 分。</em></p>
+</blockquote>
+<hr />
+<h2>四、否决题（共 3 题，答错任一题即整体不合格）</h2>
+<p><strong>15（否决）.</strong> 这套东西的核心，是依靠看得准，还是依靠别的什么？请用自己的话说明。</p>
+<blockquote>
+<p><strong>参考</strong>：依靠<strong>错得起、亏得小、赢的时候拿得住，并且一直这么做下去</strong>。<br />
+即：不依赖预测正确率 → 用极高的盈亏比实现不对称 → 极小仓位 + 长期固定的仓位规模 + 一致性让大数定律生效。<br />
+<em>否决点：若回答以"提高预测准确率/提高胜率"为核心，则不合格。</em></p>
+</blockquote>
+<p><strong>16（否决）.</strong> 为什么评价要用 R 倍数而不是胜率？请给出<strong>两个不同层面</strong>的理由。</p>
+<blockquote>
+<p><strong>参考</strong>：① 理念层面——胜率不可靠且不作为目标，系统靠盈亏比与仓位盈利；<br />
+② 统计层面——胜率是二元变量，30~60 笔样本下置信区间极宽，几乎无法区分好坏；R 倍数是连续变量，同样样本下估计精度高得多。<br />
+<em>否决点：只能说出一个层面的，不给分（视为未真正理解）。</em></p>
+</blockquote>
+<p><strong>17（否决）.</strong> 连亏、大涨大跌、连续盈利——这三类时刻有什么共同点？为什么它们最重要？</p>
+<blockquote>
+<p><strong>参考</strong>：共同点是<strong>它们都是最容易让人破戒的时刻</strong>。<br />
+它们最重要，是因为纪律恰恰只在这类极端时刻才真正被考验；平时守规矩没有意义。<br />
+因此对策必须是<strong>机械化执行</strong>（规则写成代码、执行可审计、例外不可操作）。<br />
+<em>否决点：若回答停留在"要控制情绪"而未落到"机械化"，视为未过关。</em></p>
+</blockquote>
+<hr />
+<h2>五、评分与判定</h2>
+<table>
+<thead>
+<tr>
+<th>结果</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>合格</strong></td>
+<td>总分 ≥ 80，<strong>且</strong> 15/16/17 三题全部达标</td>
+</tr>
+<tr>
+<td><strong>补考</strong></td>
+<td>总分 60~79，或否决题答错一题</td>
+</tr>
+<tr>
+<td><strong>不合格</strong></td>
+<td>总分 &lt; 60，或否决题答错两题以上</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>考试不是为了难住谁，而是为了确保一件事：<br />
+<strong>在真金白银进场之前，这套判断体系已经长在脑子里，而不是停留在文档里。</strong></p>
+</blockquote>
+<hr />
+<h1>第五篇　上线通行证</h1>
+<blockquote>
+<p>满足以下全部条款，方可取得实盘实践资格。每一条都需要勾选与日期。</p>
+</blockquote>
+<hr />
+<h2>5.1 认知条款</h2>
+<ul>
+<li>[ ] 能用一句话说清楚这套东西为什么不依赖预测正确率</li>
+<li>[ ] 知道自己的系统在任意 R 下的保本胜率</li>
+<li>[ ] 接受"连亏是必然事件"，并已预先约定连亏时的行为准则</li>
+<li>[ ] 接受"三个月的结论只是粗筛，不是定论"</li>
+</ul>
+<h2>5.2 规则条款</h2>
+<ul>
+<li>[ ] 单笔风险敞口 ≤ 总资金 1%，且规则写死、不可临场调整</li>
+<li>[ ] 止损在入场前确定，事后<strong>不允许下移</strong></li>
+<li>[ ] 三级风控阈值（单笔 / 短期 / 总资金）已明确，触发后动作为<strong>自动执行</strong></li>
+<li>[ ] 盈利端的处理方式已明确选择，并理解其代价（固定止盈 = 锁死 R 上限）</li>
+</ul>
+<h2>5.3 数据条款</h2>
+<ul>
+<li>[ ] 每笔交易有完整记录：入场依据、计划止损、实际出场原因、R 倍数、持仓天数</li>
+<li>[ ] 已能统计<strong>信号可用率</strong></li>
+<li>[ ] 已校验除权除息是否扭曲收益计算</li>
+<li>[ ] 数据源健康可被监控（可达性与延迟）</li>
+<li>[ ] 三个市场（若涉及）采用<strong>分市场独立核算</strong>，不直接相加金额</li>
+</ul>
+<h2>5.4 执行条款</h2>
+<ul>
+<li>[ ] 进程具备守护与崩溃自愈</li>
+<li>[ ] 停机 / 数据源异常有告警</li>
+<li>[ ] 决策由系统自动执行，人工干预需要留痕且不可绕过规则</li>
+<li>[ ] 复盘表已就绪，第一列是 R 倍数而非盈亏金额</li>
+</ul>
+<h2>5.5 承诺条款</h2>
+<p>本人承诺：</p>
+<ol>
+<li><strong>不以单笔结果评价系统</strong>，只评价执行是否符合规则；</li>
+<li><strong>不在连亏时修改参数</strong>，除非事先约定的复盘节点；</li>
+<li><strong>不因为短期盈利而上调仓位</strong>；</li>
+<li><strong>遇到计划外亏损，先复盘制度而非归咎运气</strong>。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>考试得分</td>
+<td>______ / 100</td>
+</tr>
+<tr>
+<td>否决题</td>
+<td>□ 全部达标</td>
+</tr>
+<tr>
+<td>P0 清单</td>
+<td>□ 十条全部具备</td>
+</tr>
+<tr>
+<td><strong>签发</strong></td>
+<td>日期：<strong><em>_</em></strong>___</td>
+</tr>
+</tbody>
+</table></body></html>
